@@ -34,23 +34,29 @@ function App() {
     audio.volume = 0.35;
     audioRef.current = audio;
 
-    // Если отрывок закончится раньше 3 сек — закроем заставку сразу
+    // Если трек закончится раньше таймера — закрываем заставку
     audio.onended = () => {
       clearTimeout(timerRef.current);
       setLoading(false);
     };
 
-    // Пробуем автоплей (если браузер разрешит — заиграет сразу на заставке)
+    // Базовый таймер: загрузка НЕ зависит от звука и автоплея
+    timerRef.current = setTimeout(() => {
+      setLoading(false);
+    }, 2500);
+
+    // Пробуем автоплей без блокировки входа
     audio
       .play()
       .then(() => {
         setSoundEnabled(true);
+        clearTimeout(timerRef.current);
         timerRef.current = setTimeout(() => {
           setLoading(false);
         }, 3000);
       })
       .catch(() => {
-        // Если автоплей заблокирован, ждём клика по кнопке
+        setSoundEnabled(false);
       });
 
     return () => {
@@ -77,10 +83,18 @@ function App() {
     }
     setSoundEnabled(true);
 
-    // Держим заставку 3 секунды, пока играет трек, потом пускаем на сайт
     timerRef.current = setTimeout(() => {
       setLoading(false);
     }, 3000);
+  }
+
+  function handleSkipPreloader() {
+    clearTimeout(timerRef.current);
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+    setLoading(false);
   }
 
   function addToCart(product, size = null) {
@@ -149,15 +163,24 @@ function App() {
             <h1 className="preloader__logo">SHOP.CO</h1>
             <div className="preloader__loader"></div>
             <p className="preloader__text">Завантаження магазину...</p>
-            {!soundEnabled && (
+            <div className="preloader__actions">
+              {!soundEnabled && (
+                <button
+                  type="button"
+                  className="btn preloader__btn"
+                  onClick={handleEnterWithSound}
+                >
+                  Увійти зі звуком 🔊
+                </button>
+              )}
               <button
                 type="button"
-                className="btn preloader__btn"
-                onClick={handleEnterWithSound}
+                className="btn preloader__btn preloader__btn--ghost"
+                onClick={handleSkipPreloader}
               >
-                Увійти зі звуком 🔊
+                Пропустити
               </button>
-            )}
+            </div>
           </div>
         )}
 
