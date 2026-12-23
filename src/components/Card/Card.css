@@ -1,0 +1,57 @@
+/* Card.css */
+
+.film-card {
+  width: 240px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+  /* Додаємо flex, щоб картинка була по центру */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Центруємо картинку горизонтально */
+}
+
+.film-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.film-image {
+  /* Змінюємо ширину з 100% на трохи меншу */
+  width: calc(100% - 20px); /* 100% ширини мінус 20px (по 10px з кожного боку) */
+  
+  /* Додаємо відступи зверху та знизу */
+  margin-top: 10px;
+  margin-bottom: 5px; /* Трохи менше знизу, бо там вже є текст */
+  
+  height: 280px;
+  object-fit: cover;
+  
+  /* Закруглюємо кути самої картинки */
+  border-radius: 8px;
+  
+  background-color: #eee; /* Фон, поки картинка вантажиться */
+}
+
+.film-info {
+  padding: 12px 15px;
+  width: 100%; /* Текст має займати всю ширину */
+}
+
+/* Решта стилів залишається без змін */
+.film-info h3 {
+  font-size: 16px;
+  color: #1a202c;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.film-info p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 4px 0;
+}
